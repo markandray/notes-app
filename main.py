@@ -28,14 +28,17 @@ notes = [
 def list_notes():
     return notes
 
-# Exercise 1: GET /notes/{note_id}
-# Return the one note with that id, or a 404 error if it does not exist.
-@app.get("/notes/{note_id}")
-def get_note(note_id: int):
+def find_note(note_id: int):
     for note in notes:
         if note["id"] == note_id:
             return note
     raise HTTPException(status_code=404, detail="Note not found")    
+
+# Exercise 1: GET /notes/{note_id}
+# Return the one note with that id, or a 404 error if it does not exist.
+@app.get("/notes/{note_id}")
+def get_note(note_id: int):
+    return find_note(note_id)   
 
 # Exercise 2: POST /notes
 # Create a note from a NoteIn, give it a new id, and return it with status 201.
@@ -52,3 +55,8 @@ def create_note(note: NoteIn):
 
 # Exercise 3: DELETE /notes/{note_id}
 # Remove the note and return status 204, or a 404 error if it does not exist.
+@app.delete("/notes/{note_id}", status_code=204)
+def delete_note(note_id: int):
+    note = find_note(note_id)
+    notes.remove(note)
+    return None
