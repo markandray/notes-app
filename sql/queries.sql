@@ -24,14 +24,14 @@ LEFT JOIN subjects ON subjects.id = notes.subject_id;
 SELECT subjects.name, COUNT(notes.id) AS note_count
 FROM subjects
 LEFT JOIN notes ON subjects.id = notes.subject_id
-GROUP BY subjects.name;
+GROUP BY subjects.id;
 
 -- Q5
 -- Subject name and total pages, only for subjects with more than 6 pages in total.
 SELECT subjects.name, SUM(notes.pages) AS total_pages
 FROM subjects
 JOIN notes ON notes.subject_id = subjects.id
-GROUP BY subjects.name
+GROUP BY subjects.id
 HAVING SUM(notes.pages) > 6;
 
 
