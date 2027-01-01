@@ -41,7 +41,7 @@ def get_note(note_id: int):
 # Create a note from a NoteIn, give it a new id, and return it with status 201.
 @app.post("/notes", status_code=201)
 def create_note(note: NoteIn):
-    new_id = max((note["id"] for note in notes), default=0) + 1
+    new_id = max((n["id"] for n in notes), default=0) + 1
     new_note = {
         "id": new_id,
         "title": note.title,
