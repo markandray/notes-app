@@ -81,22 +81,6 @@ def test_sql_q6_subjects_without_notes():
 # ---------- Parts 2 and 3: your table and your API ----------
 
 
-@pytest.fixture
-def conn():
-    """Build your table from schema.sql, empty, in the test database."""
-    with get_connection() as conn:
-        # This deletes the table, so make sure it can only be the test one.
-        assert conn.info.dbname == "notes_app_test"
-        conn.execute("DROP TABLE IF EXISTS notes CASCADE")
-        conn.execute((HERE / "schema.sql").read_text())
-        conn.commit()
-        if conn.execute("SELECT to_regclass('notes') AS name").fetchone()["name"] is None:
-            pytest.fail("schema.sql does not create a table called notes yet")
-        conn.commit()
-        conn.autocommit = True
-        yield conn
-
-
 def add_note(conn, title, body="Some text"):
     """Put a note straight into the database and return its id."""
     return conn.execute(
